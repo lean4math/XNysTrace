@@ -100,3 +100,9 @@ For an independently established lower bound, call `repair(trace, lower, upper, 
 ## Data
 
 The [data notes](data/README.md) give the original UCI citations, licenses and preprocessing for Wine Quality and Optical Recognition of Handwritten Digits. The grid and elliptic operators are generated from their configuration parameters.
+
+## License
+
+The XNysTrace code is distributed under the [BSD 3-Clause License](LICENSE).
+
+The two [UCI datasets](data/README.md) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The `fdlibm` code adapted in [experiments/replay.py](experiments/replay.py) retains the copyright and permission notice from Sun Microsystems.
