@@ -34,7 +34,7 @@ Here the products are exact in binary64, so both error budgets are zero. For an 
 
 ## Reproduce the paper on a CPU
 
-Put `XNysTrace-Results.zip` next to the repository directory. From inside the repository, run
+Download [XNysTrace-Results.zip](https://github.com/lean4math/XNysTrace/releases/download/paper/XNysTrace-Results.zip) and place it next to the repository directory. From inside the repository, run
 
 ```sh
 python -m zipfile -e ../XNysTrace-Results.zip .
