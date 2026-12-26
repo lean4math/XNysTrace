@@ -1,0 +1,14 @@
+{
+  "seed_ref": 2026122141,
+  "seed_eval": 2026122142,
+  "seed_verify": 2026122143,
+  "normal_quantile_level": 0.95,
+  "cases": [
+    {"id": "wine_m10_b30", "label": "\\mathrm{W}_{10,30}", "kind": "wine", "n": 4898, "m": 10, "bits": 30, "paths": 65536, "batch": 2048},
+    {"id": "wine_m11_b30", "label": "\\mathrm{W}_{11,30}", "kind": "wine", "n": 4898, "m": 11, "bits": 30, "paths": 65536, "batch": 2048},
+    {"id": "wine_m12_b30", "label": "\\mathrm{W}_{12,30}", "kind": "wine", "n": 4898, "m": 12, "bits": 30, "paths": 262144, "batch": 4096},
+    {"id": "digits_m8_sd64", "label": "\\mathrm{D}_{8,64}", "kind": "digits", "n": 1797, "m": 8, "sigma": 64.0, "bits": 30, "paths": 32768, "batch": 256},
+    {"id": "digits_m16_sd64", "label": "\\mathrm{D}_{16,64}", "kind": "digits", "n": 1797, "m": 16, "sigma": 64.0, "bits": 30, "paths": 32768, "batch": 256},
+    {"id": "pde_s256_exact", "label": "\\mathrm{P}_{256}", "kind": "pde_exact", "n": 65536, "side": 256, "m": 16, "paths": 8192, "batch": 32}
+  ]
+}

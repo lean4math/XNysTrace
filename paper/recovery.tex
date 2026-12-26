@@ -1,0 +1,51 @@
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\begin{picture}(410,168)(-22,-32)
+\small\sffamily
+% Coordinates are (216 + 96 x, 24 y). The polygons are horizontal strips.
+\put(0,0){\color{dimmed!4}\rule{384pt}{120pt}}
+\newcount\stripi
+\stripi=0
+\loop\ifnum\stripi<480
+  \edef\stripy{\the\dimexpr\stripi pt/4\relax}
+  \edef\stripright{\the\numexpr216+\stripi\relax}
+  \ifnum\stripi<168
+    \put(\stripright,\stripy){\color{dimmed!17}\rule{\dimexpr168pt-\stripi pt\relax}{.28pt}}
+  \else\def\stripright{384}\fi
+  \ifnum\stripi<96
+    \put(\the\numexpr24+\stripi\relax,\stripy){\color{sea!29}\rule{192pt}{.28pt}}
+  \else
+    \edef\stripleft{\the\dimexpr192pt+\stripy\relax}\put(\stripleft,\stripy){\color{orange!34}\rule{\dimexpr\stripright pt-192pt-\stripy\relax}{.28pt}}
+  \fi
+  \advance\stripi by 1
+\repeat
+\color{dimmed}
+\put(0,0){\line(1,0){384}}\put(0,0){\line(0,1){120}}
+\multiput(0,0)(0,24){6}{\line(-1,0){3}}
+\multiput(24,0)(96,0){4}{\line(0,-1){3}}
+\put(-6,0){\makebox(0,0)[r]{0}}\put(-6,24){\makebox(0,0)[r]{1}}
+\put(-6,48){\makebox(0,0)[r]{2}}\put(-6,72){\makebox(0,0)[r]{3}}
+\put(-6,96){\makebox(0,0)[r]{4}}\put(-6,120){\makebox(0,0)[r]{5}}
+\put(24,-10){\makebox(0,0){$-2$}}\put(120,-10){\makebox(0,0){$-1$}}
+\put(216,-10){\makebox(0,0){$0$}}\put(312,-10){\makebox(0,0){$1$}}
+\put(24,-21){\makebox(0,0){\scriptsize$(B=\ell)$}}
+\put(120,-21){\makebox(0,0){\scriptsize$(B=T)$}}
+\put(216,-21){\makebox(0,0){\scriptsize$(B=u)$}}
+\put(383,-10){\makebox(0,0)[r]{$\xnorm$}}\put(-6,131){\makebox(0,0)[r]{$\ynorm$}}
+\multiput(216,0)(0,6){20}{\color{ink}\rule{.55pt}{3.4pt}}
+\thicklines
+{\color{sea}\qbezier[400](24,0)(72,12)(120,24)}\put(120,24){\color{sea}\line(1,0){192}}
+{\color{orange!75!black}\qbezier[400](216,24)(264,72)(312,120)}
+{\color{ink}\linethickness{1.25pt}\qbezier[400](216,0)(300,21)(384,42)}
+\put(214,-2){\color{ink}\rule{4pt}{4pt}}\put(214.7,-1.3){\color{white}\rule{2.6pt}{2.6pt}}
+\color{ink}
+\put(106,108){\makebox(0,0){\bfseries No flag \quad $B\le u$}}
+\put(343,108){\makebox(0,0){\bfseries Flag \ \ $B>u$}}
+\put(107,64){\makebox(0,0){Upper miss remains}}
+\put(145,11){\makebox(0,0){\color{sea!76!black}\bfseries move and expand}}
+\put(322,62){\makebox(0,0){\color{orange!60!black}\bfseries expand only}}
+\put(339,13){\makebox(0,0){Infeasible \ $B>\tau$}}
+\put(244,86){\makebox(0,0){$\ynorm=1+4\xnorm$}}
+\end{picture}
+\endgroup

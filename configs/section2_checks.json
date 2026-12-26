@@ -1,0 +1,18 @@
+{
+  "m": 4,
+  "n": [
+    128,
+    512,
+    2048,
+    8192
+  ],
+  "paths": 8192,
+  "seed": 912166317,
+  "batch": 128,
+  "streams": [
+    "thin_projector",
+    "near_scalar",
+    "single_spike",
+    "critical_projector"
+  ]
+}

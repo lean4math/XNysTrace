@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{booktabs,amsmath,amssymb,xcolor,graphicx}
+\definecolor{ink}{HTML}{152F48}
+\definecolor{sea}{HTML}{006E6A}
+\definecolor{dimmed}{HTML}{496376}
+\newcommand{\LL}{L_{\mathrm{lead}}}
+\newcommand{\xnorm}{\tilde x}
+\newcommand{\ynorm}{\tilde y}
+\newcommand{\heading}[1]{\par\bigskip{\color{ink}\sffamily\large\bfseries #1}\par\medskip}
+\makeatletter\let\readrows\@@input\makeatother
+\begin{document}
+\centering
+{\Large\sffamily\bfseries\color{ink} Normalized XNysTrace}\par
+\heading{Table 1. Relative variance risk on orthogonal projectors}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+$m$ & $r$ & $N$ & $V$ & $V_0$ & $U$ & $\LL$ & $L$ & Ratio\\\midrule
+\readrows{table1.tex}
+\bottomrule
+\end{tabular*}
+\par\smallskip Ratio is the risk of $L$ divided by that of $\LL$.
+\heading{Table 2. Two independent streams on non-projector matrices}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Case & $m$ & $N$ & $\widehat V_{\rm ref}$ & Mean & Median & $V_0$ & $U$ & $\LL$ & $L$ & Cov. (\%)\\\midrule
+\readrows{table2.tex}
+\bottomrule
+\end{tabular}}
+\par\smallskip Each stream contains $N$ sketches. Mean and median refer to $L/\widehat V_{\rm ref}$.
+\heading{Table 3. Repaired Rational versus three repaired baselines}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Baseline & Lower score & CI below zero & CI above zero & Median change\\\midrule
+\readrows{table3.tex}
+\bottomrule
+\end{tabular*}
+\par\smallskip Score differences use the same sketch for both methods.
+\heading{Appendix F. Certified contributions to upper-miss probabilities}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Bin & Range & Threshold & Equal head & Unequal head\\\midrule
+\readrows{appendix_F.tex}
+\bottomrule
+\end{tabular}
+
+\newpage
+\heading{Figure 1. Recovery regions for an upper miss}
+\readrows{figure1.tex}
+\par\medskip Here $\xnorm=(B-u)/h$ and $\ynorm=(\tau-u)/h$ for half-width $h>0$.
+\par The diagonal ray $B=\tau$ gives the recovery set for cut.
+\vspace{2em}
+\heading{Figure 2. Raw and repaired intervals for Wine and Ridge}
+\readrows{figure2.tex}
+\par\medskip Whiskers in panel (a) give pointwise 95\% Wilson intervals.
+\par Panel (b) shows mean width relative to the reference trace.
+
+\newpage
+\heading{Appendix I. Paired results for the three-witness policy}
+\renewcommand{\arraystretch}{1.35}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrcc@{}}
+\toprule
+Case & $N$ & Flags & Recov. & Raw & Expand & Student & $10^3 D_S$ [95\% CI] & $10^3 D_R$ [95\% CI]\\\midrule
+\readrows{appendix_I.tex}
+\bottomrule
+\end{tabular}}
+\par\medskip Raw, Expand and Student are hit counts. Negative differences favor repaired Rational.
+\par $D_S$ compares with repaired Student. $D_R$ compares with raw Rational.
+\heading{Reading a row}
+\begin{minipage}{0.94\linewidth}
+\raggedright
+The five case families are Wine (W), Ridge (R), Digits (D), Grid (G) and PDE (P).
+An interval raises a flag when $B$ exceeds its original upper endpoint.
+Recovery means that the expanded interval covers the trace after a raw miss.
+Recovery can occur without a flag, as Figure~1 shows.\par\medskip
+For $\mathrm W_{11,30}$, inspect the bounds, endpoints and block locations of
+three individual sketches from the repository root with\par\smallskip
+{\color{sea}\ttfamily python -m verification.records wine\_m11\_b30 --ids 1 43 206}
+\end{minipage}
+\end{document}
+
+

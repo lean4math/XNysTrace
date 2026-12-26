@@ -1,0 +1,10 @@
+{
+  "seed": 2026122021,
+  "m": 16,
+  "n": 4096,
+  "normal_quantile": 1.959963984540054,
+  "batch": 512,
+  "batches": 64,
+  "precision": "float64",
+  "shift": 0
+}
